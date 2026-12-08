@@ -2,7 +2,14 @@
 
 [ext_resource type="Script" uid="uid://d11gbdr4d0awi" path="res://scripts/entities/player/player_controller.gd" id="1_ucweq"]
 
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_g4v7s"]
+
 [node name="Player" type="CharacterBody3D" unique_id=770141398]
 script = ExtResource("1_ucweq")
 
 [node name="Camera" type="Camera3D" parent="." unique_id=1884638329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1430586572]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_g4v7s")

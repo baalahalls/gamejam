@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://deotlyst3v2p8"]
+
+[ext_resource type="Script" uid="uid://ch05tkha2cql7" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="Script" path="res://scripts/core/dunngeon/procedural_dungeon.gd" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://c8q554g13fdjg" path="res://scripts/core/dungeon/dungeon.gd" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://cw6t42274ego5" path="res://scenes/entities/player.tscn" id="4_1bvp3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+
+[node name="Main" type="Node3D" unique_id=2115333014]
+script = ExtResource("1_ig7tw")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1125208200]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+
+[node name="Dungeon" type="Node3D" parent="." unique_id=1967798772]
+script = ExtResource("2_h2yge")
+
+[node name="ProceduralDungeon" type="Node" parent="Dungeon" unique_id=1669082803]
+script = ExtResource("2_0xm2m")
+
+[node name="Player" parent="." unique_id=770141398 node_paths=PackedStringArray("dungeon") instance=ExtResource("4_1bvp3")]
+dungeon = NodePath("../Dungeon")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1998073920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35303, -7.670147)
+mesh = SubResource("BoxMesh_g4v7s")
