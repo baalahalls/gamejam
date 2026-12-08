@@ -21,7 +21,7 @@ func _ready() -> void:
 
 func generate_dungeon(rooms_quantity: int) -> void:
 
-	var actual_position
+	var actual_position: Vector2 = Vector2.ZERO
 
 	var directions = [
 		Vector2(-1, 0), # left
@@ -34,7 +34,10 @@ func generate_dungeon(rooms_quantity: int) -> void:
 
 		var direction = directions[randi_range(0, 3)]
 
-		rooms[]
+		var room_size: int = randi_range(MIN_ROOMS_SIZE, MAX_ROOMS_SIZE)
+		var room_blocks: Dictionary = generate_room_blocks(room_size)
+
+		rooms[actual_position] = { "size": }
 
 
 func get_block_type(block_coords : Vector2i) -> BLOCKS_TYPE:
@@ -45,6 +48,16 @@ func get_block_type(block_coords : Vector2i) -> BLOCKS_TYPE:
 	else:
 
 		return BLOCKS_TYPE.NOTHING
+
+func generate_room_blocks(size: int) -> Dictionary:
+
+	for y in range(-size, size):
+
+		for x in range(-size, size):
+
+			var pool: float = randf()
+
+			if pool < 0.8:
 
 func build_dungeon_visual() -> void:
 
