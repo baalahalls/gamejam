@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://cw6t42274ego5"]
+
+[node name="Player" type="CharacterBody3D" unique_id=770141398]
+
+[node name="Camera" type="Camera3D" parent="." unique_id=1884638329]
