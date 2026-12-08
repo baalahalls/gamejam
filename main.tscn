@@ -1,13 +1,11 @@
 [gd_scene format=3 uid="uid://deotlyst3v2p8"]
 
 [ext_resource type="Script" uid="uid://ch05tkha2cql7" path="res://main.gd" id="1_ig7tw"]
-[ext_resource type="Script" uid="uid://b7egkpmuiqgxw" path="res://scripts/core/dunngeon/procedural_dungeon.gd" id="2_0xm2m"]
+[ext_resource type="Script" path="res://scripts/core/dunngeon/procedural_dungeon.gd" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://c8q554g13fdjg" path="res://scripts/core/dungeon/dungeon.gd" id="2_h2yge"]
 
 [node name="Main" type="Node3D" unique_id=2115333014]
 script = ExtResource("1_ig7tw")
-
-[node name="ProceduralDungeon" type="Node" parent="." unique_id=1669082803]
-script = ExtResource("2_0xm2m")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1928232627]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 46.02335, 0)
@@ -15,3 +13,9 @@ current = true
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1125208200]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+
+[node name="Dungeon" type="Node3D" parent="." unique_id=1967798772]
+script = ExtResource("2_h2yge")
+
+[node name="ProceduralDungeon" type="Node" parent="Dungeon" unique_id=1669082803]
+script = ExtResource("2_0xm2m")
