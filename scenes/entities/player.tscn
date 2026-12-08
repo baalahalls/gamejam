@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://cw6t42274ego5"]
 
+[ext_resource type="Script" uid="uid://d11gbdr4d0awi" path="res://scripts/entities/player/player_controller.gd" id="1_ucweq"]
+
 [node name="Player" type="CharacterBody3D" unique_id=770141398]
+script = ExtResource("1_ucweq")
 
 [node name="Camera" type="Camera3D" parent="." unique_id=1884638329]
