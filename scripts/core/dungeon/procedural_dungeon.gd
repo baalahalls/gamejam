@@ -1,3 +1,4 @@
+@tool
 extends Node
 class_name ProceduralDungeon
 
@@ -10,8 +11,6 @@ const MAX_ROOMS_SIZE: int = 5
 const MIN_ROOMS_SIZE: int = 3
 
 const DUNGEONS_ROOMS_QUANTITY: int = 5;
-
-const GRID_SIZE: int = 2;
 
 var rooms: Dictionary = {}
 
@@ -83,7 +82,7 @@ func build_dungeon_visual() -> void:
 					var mesh_instance: MeshInstance3D = MeshInstance3D.new()
 					var plane_mesh: PlaneMesh = PlaneMesh.new()
 
-					plane_mesh.size = Vector2(GRID_SIZE, GRID_SIZE)
+					plane_mesh.size = Vector2(Dungeon.GRID_SIZE, Dungeon.GRID_SIZE)
 
 					mesh_instance.mesh = plane_mesh
 
