@@ -14,6 +14,8 @@ const DUNGEONS_ROOMS_QUANTITY: int = 5;
 
 var rooms: Dictionary = {}
 
+@onready var dungeon: Dungeon = $Dungeon
+
 func _ready() -> void:
 	generate_dungeon(DUNGEONS_ROOMS_QUANTITY)
 	build_dungeon_visual()
@@ -82,7 +84,7 @@ func build_dungeon_visual() -> void:
 					var mesh_instance: MeshInstance3D = MeshInstance3D.new()
 					var plane_mesh: PlaneMesh = PlaneMesh.new()
 
-					plane_mesh.size = Vector2(Dungeon.GRID_SIZE, Dungeon.GRID_SIZE)
+					plane_mesh.size = Vector2(dungeon.GRID_SIZE, dungeon.GRID_SIZE)
 
 					mesh_instance.mesh = plane_mesh
 

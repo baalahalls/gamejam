@@ -10,6 +10,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if event is InputEventKey:
 
+
 		if event.keycode == KEY_W and event.pressed:
 			position -= camera.transform.basis.z * dungeon.GRID_SIZE
 		if event.keycode == KEY_S and event.pressed:
