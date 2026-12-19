@@ -14,8 +14,10 @@ var grid_position: Vector2i = Vector2i.ZERO
 #CHLOE: Therefore, simply initializing the variable resolves this issue.
 var tween: Tween
 
+#TO DO: REMOVE THIS COMMENT IN THE NEXT COMMIT PLS
 #CHLOE: I removed the `is_moving` variable; with the new integration of `Tween.is_running()`, it has become redundant in the code.
 
+#TO DO: REMOVE THIS COMMENT IN THE NEXT COMMIT PLS
 #CHLOE: I removed the cooldown system; it was unnecessary and very buggy :p. 
 #CHLOE: If we were to increase the WALK_ANIMATION_DURATION, the tween would cut the animation off before it finished.
 
