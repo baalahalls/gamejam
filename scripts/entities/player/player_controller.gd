@@ -7,6 +7,7 @@ const ROTATION_ANIMATION_DURATION: float = 0.3
 
 @onready var camera: Camera3D = $Camera
 
+#CHLOE: This is the player's current value for their position on the grid.
 var grid_position: Vector2i = Vector2i.ZERO
 
 #CHLOE: Creating the tween before implementing an animation function for it could lead to undesirable behavior. 
@@ -94,5 +95,7 @@ func prepare_tween() -> void:
 	tween = create_tween()
 	tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 
+
+#CHLOE: This function signals that the player's movement has ended. We then apply the new position to the player.
 func _on_movement_finished(target_cell: Vector2i) -> void:
 	grid_position = target_cell
